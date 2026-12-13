@@ -4,9 +4,40 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stats Infantil</title>
-<meta http-equiv="refresh" content="0; url=https://script.google.com/macros/s/AKfycbymXqTeCGQzyZBEeNkXOu8WeYkc9TVNPGTFj6Dp4069AF-Br77y7MRJjF0ui06q7BUQ/exec">
-<script>location.replace("https://script.google.com/macros/s/AKfycbymXqTeCGQzyZBEeNkXOu8WeYkc9TVNPGTFj6Dp4069AF-Br77y7MRJjF0ui06q7BUQ/exec" + location.search + location.hash);</script>
-<style>body{font-family:system-ui,sans-serif;background:#0b0d12;color:#eee;display:grid;place-items:center;min-height:100vh;margin:0}a{color:#e6be5a}</style>
+<link rel="icon" type="image/png" href="/icona-64.png">
+<link rel="apple-touch-icon" href="/icona-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Stats">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#0b1f33">
+<style>
+html,body{margin:0;height:100%;background:#0b1f33;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+p{font-family:system-ui,sans-serif;color:#eee;text-align:center;margin-top:40vh}a{color:#f26a21}
+</style>
 </head>
-<body><p>Obrint les estadístiques… <a href="https://script.google.com/macros/s/AKfycbymXqTeCGQzyZBEeNkXOu8WeYkc9TVNPGTFj6Dp4069AF-Br77y7MRJjF0ui06q7BUQ/exec">Si no s'obre, toca aquí</a>.</p></body>
+<body>
+<!-- 13/12: com a app de la pantalla d'inici (o amb ?disp=) obre la webapp a dins perquè agafi la icona d'aquesta pàgina; al navegador, redirigeix com abans -->
+<iframe id="app" title="Stats Infantil" allow="clipboard-write; web-share; fullscreen"></iframe>
+<noscript><p><a href="https://script.google.com/macros/s/AKfycbymXqTeCGQzyZBEeNkXOu8WeYkc9TVNPGTFj6Dp4069AF-Br77y7MRJjF0ui06q7BUQ/exec">Obre les estadístiques</a></p></noscript>
+<script>
+(function () {
+  var EXEC = "https://script.google.com/macros/s/AKfycbymXqTeCGQzyZBEeNkXOu8WeYkc9TVNPGTFj6Dp4069AF-Br77y7MRJjF0ui06q7BUQ/exec";
+  var q = location.search.replace(/^\?/, "");
+  var app = window.navigator.standalone === true ||
+    (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) ||
+    /(^|&)(disp|app)=/.test(q);
+  if (!app) {
+    // al navegador, com sempre: directe a la webapp (els favorits desats al navegador continuen allà)
+    location.replace(EXEC + location.search + location.hash);
+    return;
+  }
+  // app de la pantalla d'inici o enllaç estable (?disp=): la webapp a dins, amb la icona d'aquesta pàgina
+  q = (q ? q + "&" : "") + "app=1";
+  document.getElementById("app").src = EXEC + "?" + q + location.hash;
+})();
+</script>
+</body>
 </html>
